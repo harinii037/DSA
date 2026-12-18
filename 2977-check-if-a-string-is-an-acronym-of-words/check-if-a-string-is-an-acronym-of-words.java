@@ -1,11 +1,11 @@
 class Solution {
     public boolean isAcronym(List<String> words, String s) {
         int n=words.size();
-        String comp="";
+        StringBuilder sb=new StringBuilder();
         for(String x: words){
-            comp=comp+x.charAt(0);
+            sb.append(x.charAt(0));
         }
-        if(comp.equals(s)) return true;
+        if(sb.toString().equals(s)) return true;
         return false;
     }
 }
