@@ -1,13 +1,11 @@
 class Solution {
-    public int addDigits(int num) {
-        while (num >= 10) {
-            int sum = 0;
-            while (num > 0) {
-                sum += num % 10;
-                num /= 10;
-            }
-            num = sum;
+    static int rec(int n){
+        if(n<=9){
+            return n;
         }
-        return num;
+        return rec(n%10+rec(n/10));
+    }
+    public int addDigits(int n) {
+        return rec(n);
     }
 }
