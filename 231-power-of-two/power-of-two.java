@@ -1,13 +1,10 @@
 class Solution {
+    static boolean rec(int n, int i){
+        if(i==100) return false;
+        if(Math.pow(2,i)==n) return true;
+        return rec(n,i+1);
+    }
     public boolean isPowerOfTwo(int n) {
-        if (n <= 0) {
-            return false;
-        }
-
-        while (n % 2 == 0) {
-            n /= 2;
-        }
-
-        return n == 1;
+        return rec(n,0);
     }
 }
