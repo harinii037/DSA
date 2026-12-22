@@ -15,7 +15,7 @@ class Solution {
         return min;
     }
     int gcd(int n, int m, int i){
-        if(i==0) return 1;
+        if(i==1) return 1;
         if(n%i==0 && m%i==0) return i;
         return gcd(n,m,i-1);
     }
