@@ -2,21 +2,26 @@ class Solution {
     public int[] findIntersectionValues(int[] nums1, int[] nums2) {
         int[] ans=new int[2];
         int c1=0, c2=0;
-        for(int i=0;i<nums1.length;i++){
-            for(int j=0;j<nums2.length;j++){
-                if(nums1[i]==nums2[j]){
-                    c1++;
-                    break;
-                }
+        HashMap<Integer,Integer> mp1=new HashMap<>();
+        HashMap<Integer,Integer> mp2=new HashMap<>();
+
+        for(int x: nums1){
+            mp1.put(x,mp1.getOrDefault(x,0)+1);
+        }
+
+        for(int x: nums2){
+            mp2.put(x,mp2.getOrDefault(x,0)+1);
+        }
+        
+        for(int x:nums1){
+            if(mp2.containsKey(x)){
+                c1++;
             }
         }
 
-        for(int i=0;i<nums2.length;i++){
-            for(int j=0;j<nums1.length;j++){
-                if(nums2[i]==nums1[j]){
-                    c2++;
-                    break;
-                }
+        for(int x:nums2){
+            if(mp1.containsKey(x)){
+                c2++;
             }
         }
 
